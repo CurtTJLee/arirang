@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+branch=$(git symbolic-ref --short HEAD 2>/dev/null || true)
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)/gh-[0-9]+-[a-z0-9][a-z0-9-]*$'
+if [[ -n "$branch" && "$branch" != "main" && ! "$branch" =~ $pattern ]]; then
+  echo "브랜치 이름 형식 오류: $branch (예: feat/gh-12-login)" >&2
+  exit 1
+fi

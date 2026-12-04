@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+first_line=$(head -n1 "$1")
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)\(#[0-9]+\)!?: .+'
+if [[ "$first_line" =~ ^(Merge|Revert|fixup!|squash!) ]] || [[ "$first_line" =~ $pattern ]]; then
+  exit 0
+fi
+echo "커밋 메시지 형식 오류: $first_line (예: feat(#12): 로그인 API 추가)" >&2
+exit 1
